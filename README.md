@@ -4,6 +4,8 @@ A polished **Next.js real-estate property search** demo for Swedish cities — s
 
 > **Honest note:** this is a portfolio demo project built by [Muhammad Hamza Khan](https://github.com/hamza31202). The 12 listings are realistic sample data written by hand (real neighbourhood names, invented homes) — they are not real properties for sale. The code, however, is production-shaped: the same structure would work unchanged against a real listings API.
 
+**▶ Live demo:** [sweden-property-finder.netlify.app](https://sweden-property-finder.netlify.app)
+
 ## Features
 
 - **Search & filters** — free-text search (area, city, keyword), city, property type, minimum bedrooms, maximum price in SEK, and sorting by price, size or price per m²
@@ -24,7 +26,7 @@ A polished **Next.js real-estate property search** demo for Swedish cities — s
 ![Property detail page with mortgage calculator](docs/screenshot-detail.png)
 -->
 
-_Screenshots to be added. Run the project locally (below) to see the home page, filters, property cards and detail pages._
+_See the [live demo](https://sweden-property-finder.netlify.app) for the home page, filters, property cards and detail pages._
 
 ## Tech stack
 
