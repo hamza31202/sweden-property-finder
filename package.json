@@ -1,0 +1,22 @@
+{
+  "author": "Muhammad Hamza Khan",
+  "dependencies": {
+    "next": "^15.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "description": "A Next.js real-estate property search demo for Swedish cities \u2014 search, filters, favorites, property detail pages, a mortgage calculator and a JSON API.",
+  "engines": {
+    "node": ">=18.18"
+  },
+  "name": "sweden-property-finder",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "dev": "next dev",
+    "start": "next start",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
