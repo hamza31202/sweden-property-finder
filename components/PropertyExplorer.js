@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import PropertyCard from "./PropertyCard";
+import Reveal from "./Reveal";
+import { useFavorites } from "./useFavorites";
 import {
   CITIES,
   PROPERTY_TYPES,
@@ -11,52 +13,25 @@ import {
   sortProperties,
 } from "@/lib/properties";
 
-const FAVORITES_KEY = "sweden-property-finder:favorites";
 const MAX_PRICE_OPTIONS = [3000000, 4000000, 5000000, 6500000, 8000000, 10000000];
 
 /**
  * Interactive search + filters + results grid.
  *
- * This is the one client component on the home page: the hero and page shell
- * are rendered on the server, and only this explorer ships JavaScript for
- * filtering, sorting and favorites. Favorites persist in localStorage so a
- * visitor's saved homes survive a reload — no account or backend needed.
+ * Used on the /properties page. Initial filter values can arrive via URL
+ * query params (home hero search, city cards, footer links) and are passed
+ * in as `initialFilters`; after that, filtering is instant client-side.
+ * Favorites persist in localStorage via the shared useFavorites hook.
  */
-export default function PropertyExplorer({ properties }) {
-  const [query, setQuery] = useState("");
-  const [city, setCity] = useState("");
-  const [type, setType] = useState("");
-  const [minBeds, setMinBeds] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(0);
-  const [sort, setSort] = useState("featured");
-  const [favoritesOnly, setFavoritesOnly] = useState(false);
-  const [favoriteIds, setFavoriteIds] = useState([]);
-
-  // Load saved favorites after mount (localStorage is browser-only).
-  useEffect(() => {
-    try {
-      const saved = JSON.parse(window.localStorage.getItem(FAVORITES_KEY) ?? "[]");
-      if (Array.isArray(saved)) setFavoriteIds(saved.filter((id) => typeof id === "string"));
-    } catch {
-      // Corrupted storage should never break the page — start empty.
-      setFavoriteIds([]);
-    }
-  }, []);
-
-  function toggleFavorite(id) {
-    setFavoriteIds((current) => {
-      const next = current.includes(id)
-        ? current.filter((favoriteId) => favoriteId !== id)
-        : [...current, id];
-      try {
-        window.localStorage.setItem(FAVORITES_KEY, JSON.stringify(next));
-      } catch {
-        // Storage may be unavailable (private mode); favorites still work
-        // for the current session.
-      }
-      return next;
-    });
-  }
+export default function PropertyExplorer({ properties, initialFilters = {} }) {
+  const [query, setQuery] = useState(initialFilters.query ?? "");
+  const [city, setCity] = useState(initialFilters.city ?? "");
+  const [type, setType] = useState(initialFilters.type ?? "");
+  const [minBeds, setMinBeds] = useState(initialFilters.minBeds ?? 0);
+  const [maxPrice, setMaxPrice] = useState(initialFilters.maxPrice ?? 0);
+  const [sort, setSort] = useState(initialFilters.sort ?? "featured");
+  const [favoritesOnly, setFavoritesOnly] = useState(Boolean(initialFilters.favoritesOnly));
+  const { favoriteIds, toggleFavorite } = useFavorites();
 
   function resetFilters() {
     setQuery("");
@@ -200,14 +175,14 @@ export default function PropertyExplorer({ properties }) {
 
       {results.length > 0 ? (
         <ul className="property-grid">
-          {results.map((property) => (
-            <li key={property.id}>
+          {results.map((property, index) => (
+            <Reveal as="li" key={property.id} delay={(index % 3) * 90}>
               <PropertyCard
                 property={property}
                 isFavorite={favoriteIds.includes(property.id)}
                 onToggleFavorite={toggleFavorite}
               />
-            </li>
+            </Reveal>
           ))}
         </ul>
       ) : (

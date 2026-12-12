@@ -15,9 +15,14 @@ export default function NotFound() {
         The page you are looking for may have been sold, moved, or never
         existed. Let us take you back to the search.
       </p>
-      <Link href="/" className="button">
-        Search homes in Sweden
-      </Link>
+      <div className="cta-actions cta-actions--center">
+        <Link href="/properties" className="button button--accent button--large">
+          Search homes in Sweden
+        </Link>
+        <Link href="/" className="button button--ghost button--large">
+          Back to home
+        </Link>
+      </div>
     </div>
   );
 }

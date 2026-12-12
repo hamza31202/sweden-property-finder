@@ -3,6 +3,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export const metadata = {
+  metadataBase: new URL("https://sweden-property-finder.netlify.app"),
   title: {
     default: "Sweden Property Finder — Homes in Stockholm, Gothenburg, Malmö & Uppsala",
     template: "%s | Sweden Property Finder",
@@ -13,7 +14,7 @@ export const metadata = {
   openGraph: {
     title: "Sweden Property Finder",
     description:
-      "A Next.js real-estate search demo: filters, favorites, property detail pages, a mortgage calculator and a JSON API.",
+      "A multi-page Next.js real-estate website: search, favorites, property pages, services, a full mortgage calculator and a JSON API.",
     type: "website",
     locale: "en_SE",
   },

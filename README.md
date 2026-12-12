@@ -1,22 +1,36 @@
 # Sweden Property Finder 🇸🇪
 
-A polished **Next.js real-estate property search** demo for Swedish cities — search and filter homes in Stockholm, Gothenburg, Malmö and Uppsala, save favorites, open a detail page for every home, and estimate the real monthly cost with a built-in mortgage calculator.
+A full multi-page **Next.js real-estate website** for Swedish cities — search and filter homes in Stockholm, Gothenburg, Malmö and Uppsala, save favorites, explore rich property detail pages, use a standalone mortgage calculator with amortisation chart, and browse services, about and contact pages. Every page has 6–8 content sections, scroll-reveal animations and a fully responsive layout.
 
 > **Honest note:** this is a portfolio demo project built by [Muhammad Hamza Khan](https://github.com/hamza31202). The 12 listings are realistic sample data written by hand (real neighbourhood names, invented homes) — they are not real properties for sale. The code, however, is production-shaped: the same structure would work unchanged against a real listings API.
 
 **▶ Live demo:** [sweden-property-finder.netlify.app](https://sweden-property-finder.netlify.app)
 
+## Pages
+
+| Route | What it contains |
+| --- | --- |
+| `/` | Hero with search, stats, featured homes, city cards, how it works, trust badges, testimonials, mortgage CTA, FAQ, newsletter |
+| `/properties` | Full search + filters (initial values via query params), results, cities, buying tips, FAQ, newsletter |
+| `/properties/[id]` | Gallery, overview, facts & features, monthly-cost estimate + calculator, area guide, agent contact form, similar homes, FAQ |
+| `/about` | Story, stats, values, team, process, testimonials, CTA |
+| `/services` | Buying / selling / valuation / mortgage advice, process, transparent pricing, FAQ |
+| `/mortgage-calculator` | Full calculator with affordability check, amortisation chart + year-by-year table, Swedish mortgage rules and tips |
+| `/contact` | Contact cards, validated form, office map visual, offices, advisors, FAQ, newsletter |
+| `/favorites` | Saved homes from `localStorage` with shortlist summary, suggestions, tips and FAQ |
+
 ## Features
 
-- **Search & filters** — free-text search (area, city, keyword), city, property type, minimum bedrooms, maximum price in SEK, and sorting by price, size or price per m²
-- **Live results count** with an accessible empty state and one-click filter reset
-- **Favorites** — heart any home; favorites persist in `localStorage` and can be filtered with "Favorites only"
-- **Property detail pages** — `/properties/[id]` with description, feature list, facts panel (price/m², monthly fee, energy class, year built…) and breadcrumbs
-- **Mortgage calculator** — down payment (starting at Sweden's 15% minimum), interest rate and loan term → monthly mortgage + housing association fee = estimated total monthly cost
+- **Search & filters** — free-text search (area, city, keyword), city, property type, minimum bedrooms, maximum price in SEK, and sorting by price, size or price per m²; home hero search and city cards deep-link into `/properties` with query params
+- **Favorites** — heart any home; favorites persist in `localStorage`, sync across header/cards/pages, and get their own `/favorites` shortlist page with summary stats
+- **Property detail pages** — `/properties/[id]` with gallery, breadcrumbs, facts, features, area market snapshot, agent enquiry form and similar homes
+- **Mortgage calculators** — per-property estimate plus a standalone page with down payment (from Sweden's 15% minimum), interest, term, association fee, affordability ratio and amortisation chart/table
+- **Validated forms** — contact, agent enquiry and newsletter forms with inline errors, focus management and honest demo confirmations (nothing is sent)
+- **Animations** — scroll-reveal sections and subtle 3D tilt on property cards (IntersectionObserver + CSS transforms, reduced-motion safe, content visible without JS)
 - **JSON API** — `GET /api/properties?city=Malmö&minBeds=2&sort=price-asc` returns filtered listings, reusing the exact same logic as the UI
 - **SEO** — per-page titles/descriptions and Open Graph metadata, including a generated description for every property
-- **Accessible** — semantic landmarks, skip link, labelled form controls, `aria-pressed` favorite buttons, `aria-live` results announcements, visible focus states, reduced-motion support
-- **Responsive** — hand-written CSS (no framework), from mobile to desktop
+- **Accessible** — semantic landmarks, skip link, labelled form controls, `aria-pressed` favorite buttons, `aria-live` announcements, visible focus states, mobile menu with Escape to close
+- **Responsive** — hand-written CSS (no framework), mobile menu and grids that adapt from phone to desktop with no horizontal overflow
 - **Fast** — detail pages are statically generated at build time; cover art is generated CSS/SVG, so there are zero image requests
 
 ## Screenshots
@@ -26,7 +40,7 @@ A polished **Next.js real-estate property search** demo for Swedish cities — s
 ![Property detail page with mortgage calculator](docs/screenshot-detail.png)
 -->
 
-_See the [live demo](https://sweden-property-finder.netlify.app) for the home page, filters, property cards and detail pages._
+_See the [live demo](https://sweden-property-finder.netlify.app) for all pages, filters, property cards and detail pages._
 
 ## Tech stack
 
@@ -79,25 +93,41 @@ Supported parameters: `query`, `city`, `type`, `minBeds`, `maxPrice`, `sort`
 ```text
 sweden-property-finder/
 ├── app/
-│   ├── layout.js                  # Root layout, site metadata, header/footer
-│   ├── page.js                    # Home page (server component + hero)
-│   ├── globals.css                # All styles, responsive + accessible
-│   ├── loading.js                 # Loading state
-│   ├── not-found.js               # Styled 404 page
-│   ├── properties/[id]/page.js    # Property detail (SSG + per-page metadata)
-│   └── api/properties/route.js    # JSON API with the same filters as the UI
+│   ├── layout.js                    # Root layout, site metadata, header/footer
+│   ├── page.js                      # Home (hero search, featured, cities, …)
+│   ├── globals.css                  # Design system, responsive + animations
+│   ├── loading.js / not-found.js    # Loading state + styled 404
+│   ├── properties/page.js           # Listing page (query-param initial filters)
+│   ├── properties/[id]/page.js      # Property detail (SSG + per-page metadata)
+│   ├── about/ services/ contact/    # Marketing pages
+│   ├── mortgage-calculator/         # Standalone calculator page
+│   ├── favorites/                   # Saved-homes shortlist page
+│   └── api/properties/route.js      # JSON API with the same filters as the UI
 ├── components/
-│   ├── Header.js / Footer.js      # Site chrome (server components)
-│   ├── PropertyExplorer.js        # Search, filters, sorting, favorites (client)
-│   ├── PropertyCard.js            # One listing in the results grid
-│   ├── PropertyVisual.js          # Generated CSS/SVG cover art (no images)
-│   └── MortgageCalculator.js      # Monthly cost estimator (client)
+│   ├── Header.js / Footer.js        # Sticky nav + mobile menu, rich footer
+│   ├── Sections.js                  # Reusable page sections (stats, cities, …)
+│   ├── PropertyExplorer.js          # Search, filters, sorting, favorites
+│   ├── PropertyCard.js              # Listing card with 3D tilt
+│   ├── PropertyVisual.js            # Generated CSS/SVG cover art (no images)
+│   ├── MortgageCalculator.js        # Per-property monthly-cost estimator
+│   ├── MortgageCalculatorFull.js    # Full calculator + amortisation chart
+│   ├── HeroSearch.js                # Home hero search -> /properties params
+│   ├── ContactForm.js               # Contact + agent enquiry (validated)
+│   ├── NewsletterForm.js            # Newsletter signup (validated)
+│   ├── FavoritesList.js             # Shortlist grid + summary
+│   ├── Reveal.js                    # Scroll-reveal animation wrapper
+│   ├── PageHero.js                  # Inner-page hero + breadcrumbs
+│   ├── FaqList.js                   # Native details/summary accordion
+│   └── useFavorites.js              # Shared localStorage favorites hook
 ├── lib/
-│   └── properties.js              # Sample data + pure helpers (filter/sort/format/loan math)
+│   ├── properties.js                # Sample data + pure helpers (filter/sort/loan)
+│   ├── content.js                   # Editorial content (cities, team, FAQs, …)
+│   └── forms.js                     # Pure form-validation helpers
 ├── tests/
-│   └── properties.test.js         # Unit tests, run with `node --test`
+│   ├── properties.test.js           # Data-layer unit tests
+│   └── site.test.js                 # Mortgage, city stats, similar, form tests
 ├── next.config.mjs
-├── jsconfig.json                  # "@/" import alias
+├── jsconfig.json                    # "@/" import alias
 └── package.json
 ```
 
@@ -116,7 +146,7 @@ sweden-property-finder/
 - [ ] Connect a real listings source (replace the sample data in `lib/properties.js`)
 - [ ] Map view with property pins per city
 - [ ] Photo galleries with `next/image`
-- [ ] Saved searches and email alerts
+- [ ] Saved searches and real email alerts (forms are demo-only today)
 - [ ] Swedish language version (i18n)
 - [ ] Compare-two-homes view (price/m², fee, monthly cost side by side)
 
