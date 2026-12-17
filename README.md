@@ -28,7 +28,7 @@ A full multi-page **Next.js real-estate website** for Swedish cities — search 
 - **Validated forms** — contact, agent enquiry and newsletter forms with inline errors, focus management and honest demo confirmations (nothing is sent)
 - **Animations** — scroll-reveal sections and subtle 3D tilt on property cards (IntersectionObserver + CSS transforms, reduced-motion safe, content visible without JS)
 - **JSON API** — `GET /api/properties?city=Malmö&minBeds=2&sort=price-asc` returns filtered listings, reusing the exact same logic as the UI
-- **SEO** — per-page titles/descriptions and Open Graph metadata, including a generated description for every property, plus a generated `/sitemap.xml` (static pages + every property) and `/robots.txt` that allows crawlers on public pages while keeping them out of the API and the personal favorites page
+- **SEO** — per-page titles/descriptions and Open Graph metadata, including a generated description for every property, plus a generated `/sitemap.xml` (static pages + every property), a `/robots.txt` that allows crawlers on public pages while keeping them out of the API and the personal favorites page, an SVG favicon, a web app manifest with brand colours, Twitter card metadata and schema.org `WebSite` structured data with a `SearchAction`
 - **Accessible** — semantic landmarks, skip link, labelled form controls, `aria-pressed` favorite buttons, `aria-live` announcements, visible focus states, mobile menu with Escape to close
 - **Responsive** — hand-written CSS (no framework), mobile menu and grids that adapt from phone to desktop with no horizontal overflow
 - **Fast** — detail pages are statically generated at build time; cover art is generated CSS/SVG, so there are zero image requests
@@ -103,6 +103,7 @@ sweden-property-finder/
 │   ├── mortgage-calculator/         # Standalone calculator page
 │   ├── favorites/                   # Saved-homes shortlist page
 │   ├── sitemap.js / robots.js       # Generated /sitemap.xml + /robots.txt
+│   ├── icon.svg / manifest.js       # SVG favicon + generated web app manifest
 │   └── api/properties/route.js      # JSON API with the same filters as the UI
 ├── components/
 │   ├── Header.js / Footer.js        # Sticky nav + mobile menu, rich footer
@@ -123,12 +124,12 @@ sweden-property-finder/
 ├── lib/
 │   ├── properties.js                # Sample data + pure helpers (filter/sort/loan)
 │   ├── content.js                   # Editorial content (cities, team, FAQs, …)
-│   ├── site.js                      # Canonical URL + sitemap/robots builders
+│   ├── site.js                      # Canonical URL + sitemap/robots/manifest/JSON-LD builders
 │   └── forms.js                     # Pure form-validation helpers
 ├── tests/
 │   ├── properties.test.js           # Data-layer unit tests
 │   ├── site.test.js                 # Mortgage, city stats, similar, form tests
-│   └── seo.test.js                  # Sitemap + robots generation tests
+│   └── seo.test.js                  # Sitemap, robots, manifest + JSON-LD tests
 ├── next.config.mjs
 ├── jsconfig.json                    # "@/" import alias
 └── package.json

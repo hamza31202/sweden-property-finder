@@ -1,7 +1,16 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { PROPERTIES } from "../lib/properties.js";
-import { SITE_URL, STATIC_ROUTES, buildRobots, buildSitemapEntries } from "../lib/site.js";
+import {
+  SITE_NAME,
+  SITE_URL,
+  STATIC_ROUTES,
+  THEME_COLOR,
+  buildManifest,
+  buildRobots,
+  buildSitemapEntries,
+  buildWebsiteJsonLd,
+} from "../lib/site.js";
 
 describe("buildSitemapEntries", () => {
   it("includes every static route exactly once", () => {
@@ -45,5 +54,45 @@ describe("buildRobots", () => {
 
   it("points crawlers at the sitemap", () => {
     assert.equal(buildRobots().sitemap, `${SITE_URL}/sitemap.xml`);
+  });
+});
+
+describe("buildManifest", () => {
+  it("carries the brand name, colours and start URL", () => {
+    const manifest = buildManifest();
+    assert.equal(manifest.name, SITE_NAME);
+    assert.ok(manifest.short_name.length > 0);
+    assert.equal(manifest.start_url, "/");
+    assert.equal(manifest.display, "standalone");
+    assert.equal(manifest.theme_color, THEME_COLOR);
+    assert.match(manifest.background_color, /^#[0-9a-f]{6}$/i);
+  });
+
+  it("points at the SVG favicon served from app/icon.svg", () => {
+    const [icon] = buildManifest().icons;
+    assert.equal(icon.src, "/icon.svg");
+    assert.equal(icon.type, "image/svg+xml");
+  });
+});
+
+describe("buildWebsiteJsonLd", () => {
+  it("is valid schema.org WebSite data for this site", () => {
+    const jsonLd = buildWebsiteJsonLd();
+    assert.equal(jsonLd["@context"], "https://schema.org");
+    assert.equal(jsonLd["@type"], "WebSite");
+    assert.equal(jsonLd.name, SITE_NAME);
+    assert.equal(jsonLd.url, SITE_URL);
+    // Must survive the JSON.stringify used in the root layout.
+    assert.deepEqual(JSON.parse(JSON.stringify(jsonLd)), jsonLd);
+  });
+
+  it("advertises the real property-search query parameter", () => {
+    const { potentialAction } = buildWebsiteJsonLd();
+    assert.equal(potentialAction["@type"], "SearchAction");
+    assert.equal(
+      potentialAction.target.urlTemplate,
+      `${SITE_URL}/properties?query={search_term_string}`,
+    );
+    assert.equal(potentialAction["query-input"], "required name=search_term_string");
   });
 });
